@@ -1,16 +1,8 @@
 /**
-* @file clock.h
-*
-* @brief Clock model (VertexColor)
-*
-* @details  Command for rendering
-*           glDrawArrays(GL_TRIANGLES, 0, 44826);
-*
-* @author Martin Nemec
-*
-* @year 2026
-*
-**/
+ * @file clock.h
+ * @author Martin Nemec
+ * @brief Clock model (VertexColor)
+ */
 
 static const size_t vertexCount = 44826;
 

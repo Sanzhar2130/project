@@ -23,7 +23,8 @@ void Application::key_callback(GLFWwindow* window, int key, int scancode, int ac
         app->inputController.onKeyboard(
             window, key, action, app->camera,
             app->scenes, app->activeSceneIndex,
-            app->scenePicker, app->movingController
+            app->scenePicker, app->movingController, app->lightController,
+            app->getActiveBezierTranslation()
         );
     }
 }
@@ -44,21 +45,21 @@ void Application::cursor_pos_callback(GLFWwindow* window, double xpos, double yp
         app->inputController.onMouseMove(xpos, ypos, app->camera);
     }
 }
-void Application::mouse_button_callback(GLFWwindow* window, int button, int action, int mods) {
+void Application::mouse_button_callback(GLFWwindow* window, int button, int action, int) {
     if (auto* app = getApp(window)) {
-        app->inputController.onMouseButton(window, button, action, mods, app->scenePicker);
+        app->inputController.onMouseButton(window, button, action, app->scenePicker);
     }
 }
 
 Application::~Application() {
     for (Scene* s : scenes) delete s;
     scenes.clear();
+    if (rocketTex != 0) glDeleteTextures(1, &rocketTex);
 
     for (Model* m : models) delete m;
     models.clear();
 
-    for (ShaderProgram* sp : shaders) delete sp;
-    shaders.clear();
+    for (ShaderProgram* sp : shaders.allShaders) delete sp;
 
 	delete camera;
 	camera = nullptr;
@@ -110,7 +111,8 @@ void Application::initialization() {
     std::cout << "GLSL Version:   " << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
 
     float aspect = static_cast<float>(windowWidth) / static_cast<float>(windowHeight);
-    camera = new Camera(glm::vec3(0.0f, 2.0f, 6.0f), glm::radians(90.0f), glm::radians(-90.0f), aspect);
+    const auto pose = SceneFactory::getInitialCameraPose(activeSceneIndex);
+    camera = new Camera(pose.position, pose.alpha, pose.fi, aspect);
 
     int maxUnits = 0;
     glGetIntegerv(GL_MAX_TEXTURE_IMAGE_UNITS, &maxUnits);
@@ -133,25 +135,13 @@ void Application::createModels() {
 }
 
 void Application::createShaders() {
-    for (ShaderProgram* sp : shaders) {
+    for (ShaderProgram* sp : shaders.allShaders) {
         delete sp;
     }
-    shaders.clear();
 
-    ShaderBundle bundle = ShaderFactory::createDefaultShaders();
-    shaders = std::move(bundle.allShaders);
+    shaders = ShaderFactory::createDefaultShaders();
 
-    clockShader = bundle.clockShader;
-    treeShader = bundle.treeShader;
-    phongShader = bundle.phongShader;
-    blinnShader = bundle.blinnShader;
-    ambientShader = bundle.ambientShader;
-    blinnColorShader = bundle.blinnColorShader;
-    nightShader = bundle.nightShader;
-    textureShader = bundle.textureShader;
-    skyboxShader = bundle.skyboxShader;
-
-    for (ShaderProgram* sp : shaders) {
+    for (ShaderProgram* sp : shaders.allShaders) {
         if (camera && sp) {
             camera->attach(sp);
         }
@@ -159,25 +149,19 @@ void Application::createShaders() {
 }
 
 void Application::createScenes() {
+    movingController.clear();
     for (Scene* s : scenes) {
         delete s;
     }
     scenes.clear();
+    if (rocketTex != 0) glDeleteTextures(1, &rocketTex);
 
-    SceneBuildContext ctx{
-        models,
-        shaders,
-        clockShader,
-        blinnShader,
-        phongShader,
-        blinnColorShader,
-        nightShader,
-        textureShader
-    };
+    SceneBuildContext ctx{models, shaders};
 
     SceneBuildResult res = SceneFactory::createDefaultScenes(ctx);
 
     scenes = std::move(res.scenes);
+    bezierTranslation = std::move(res.bezierTranslation);
     animRefs = {
             res.triRotLocal, res.triRotOrbit,
             res.sunSelfRotation, res.earthOrbitRotation, res.earthSelfRotation,
@@ -189,7 +173,13 @@ void Application::createScenes() {
     shrekTex = res.shrekTex;
     tableTex = res.tableTex;
     ocTex = res.ocTex;
-    shrekebTex = res.shrekebTex;
+    nightSkyboxTex = res.nightSkyboxTex;
+    rocketTex = res.rocketTex;
+}
+
+BezierTranslation* Application::getActiveBezierTranslation() const {
+    if (activeSceneIndex == SceneFactory::BezierSpline) return bezierTranslation.get();
+    return nullptr;
 }
 
 void Application::run() {
@@ -202,11 +192,32 @@ void Application::run() {
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
-        animationController.update(currentFrame, animRefs, clockShader);
-        lightController.update(activeSceneIndex, nightShader, camera);
-        skyboxRenderer.render(activeSceneIndex, skyboxShader, skyboxTex, models[15]);
+        animationController.update(currentFrame, animRefs, shaders.clockShader);
+        lightController.update(activeSceneIndex, shaders.multiLightShader, camera);
+
+        if (activeSceneIndex == SceneFactory::LightingModels) {
+            const glm::vec3 cameraPosition = camera->getPosition();
+            for (ShaderProgram* shader : {shaders.phongShader, shaders.blinnShader}) {
+                shader->use();
+                shader->setUniform("cameraPosition", cameraPosition);
+            }
+        }
+        else if (activeSceneIndex == SceneFactory::SolarSystem) {
+            shaders.blinnColorShader->use();
+            shaders.blinnColorShader->setUniform("cameraPosition", camera->getPosition());
+        }
+
+        const bool nightSkybox = activeSceneIndex == SceneFactory::NightForest ||
+                                 activeSceneIndex == SceneFactory::BezierSpline;
+        if (activeSceneIndex == SceneFactory::Shrek || activeSceneIndex == SceneFactory::Classroom || nightSkybox) {
+            const GLuint activeSkybox = nightSkybox ? nightSkyboxTex : skyboxTex;
+            skyboxRenderer.render(shaders.skyboxShader, activeSkybox, models[ModelFactory::Skybox]);
+        }
 
         movingController.update(activeSceneIndex, deltaTime);
+        if (auto* curve = getActiveBezierTranslation()) {
+            curve->update(deltaTime);
+        }
 
         if (activeSceneIndex < scenes.size() && scenes[activeSceneIndex] != nullptr) {
             scenes[activeSceneIndex]->render();
@@ -214,7 +225,7 @@ void Application::run() {
 
         scenePicker.update(
             window, camera, scenes[activeSceneIndex], activeSceneIndex,
-            models, shaders, nightShader, textureShader,
+            models, shaders,
             shrekTex, tableTex, ocTex, movingController
         );
 

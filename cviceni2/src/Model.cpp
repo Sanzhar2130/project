@@ -6,14 +6,18 @@
 #include "Model.h"
 
 Model::Model(const float* vertices, GLsizeiptr dataSize, GLsizei count, bool hasColor, bool hasTexture)
-    : VAO(0), VBO(0), vertexCount(count) {
-
-    glGenVertexArrays(1, &VAO);
-    glBindVertexArray(VAO);
-
+    : VAO(0), VBO(0), vertexCount(count), hasColor(hasColor), hasTexture(hasTexture) {
     glGenBuffers(1, &VBO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
     glBufferData(GL_ARRAY_BUFFER, dataSize, vertices, GL_STATIC_DRAW);
+    VAO = createVertexArray();
+}
+
+GLuint Model::createVertexArray() const {
+    GLuint vao = 0;
+    glGenVertexArrays(1, &vao);
+    glBindVertexArray(vao);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
 	if (hasTexture) {
         GLsizei stride = 8 * sizeof(float);
@@ -52,6 +56,7 @@ Model::Model(const float* vertices, GLsizeiptr dataSize, GLsizei count, bool has
 
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+    return vao;
 }
 
 void Model::draw() const {

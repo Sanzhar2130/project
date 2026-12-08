@@ -1,15 +1,8 @@
 /**
  * @file tree.h
- *
- * @brief Tree model
- *
- * @details  Command for rendering
- *           glDrawArrays(GL_TRIANGLES, 0, 92814);
- *
  * @author Martin Nemec
- *
- * @year 2023
- **/
+ * @brief Tree model
+ */
 
 
 const float tree[] = {

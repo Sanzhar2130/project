@@ -1,3 +1,8 @@
+/**
+ * @file InputController.h
+ * @author Student (login: ZHA0067)
+ * @brief Controller for keyboard and mouse input.
+ */
 #pragma once
 
 #include <vector>
@@ -7,6 +12,9 @@
 #include "Scene.h"
 #include "ScenePicker.h"
 #include "MovingObjectController.h"
+#include "LightController.h"
+
+class BezierTranslation;
 
 class InputController {
 private:
@@ -16,7 +24,7 @@ private:
 
 public:
     void processContinuousInput(GLFWwindow* window, Camera* camera, float deltaTime);
-    void onMouseButton(GLFWwindow* window, int button, int action, int mods, ScenePicker& picker);
+    void onMouseButton(GLFWwindow* window, int button, int action, ScenePicker& picker);
     void onMouseMove(double xpos, double ypos, Camera* camera);
     void onKeyboard(
         GLFWwindow* window,
@@ -26,6 +34,8 @@ public:
         const std::vector<Scene*>& scenes,
         size_t& activeSceneIndex,
         ScenePicker& picker,
-        MovingObjectController& movingController
+        MovingObjectController& movingController,
+        LightController& lightController,
+        BezierTranslation* bezierTranslation
     );
 };

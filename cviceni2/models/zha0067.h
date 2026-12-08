@@ -1,7 +1,10 @@
+/**
+ * @file zha0067.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the model generated from the login ZHA0067.
+ */
 #pragma once
 
-// Model generated for login: ZHA0067
-// Total vertices: 4164
 const float zha0067[] = {
     0.92729f, 0.12351f, 0.04980f,  0.00000f, -0.00000f, 1.00000f,
     0.84612f, -0.17430f, 0.04980f,  0.00000f, -0.00000f, 1.00000f,

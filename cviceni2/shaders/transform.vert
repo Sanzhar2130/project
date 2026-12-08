@@ -1,3 +1,8 @@
+/**
+ * @file transform.vert
+ * @author Student (login: ZHA0067)
+ * @brief Applies model, view, and projection transforms to vertices.
+ */
 #version 330 core
 
 layout (location = 0) in vec3 inPosition;

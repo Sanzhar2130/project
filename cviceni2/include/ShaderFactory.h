@@ -10,15 +10,18 @@
 
 struct ShaderBundle {
     std::vector<ShaderProgram*> allShaders;
+    ShaderProgram* vertexColorShader = nullptr;
+    ShaderProgram* normalColorShader = nullptr;
+    ShaderProgram* uniformColorShader = nullptr;
     ShaderProgram* clockShader = nullptr;
-    ShaderProgram* treeShader = nullptr;
+    ShaderProgram* ambientShader = nullptr;
+    ShaderProgram* lambertShader = nullptr;
     ShaderProgram* phongShader = nullptr;
     ShaderProgram* blinnShader = nullptr;
-    ShaderProgram* ambientShader = nullptr;
     ShaderProgram* blinnColorShader = nullptr;
-    ShaderProgram* nightShader = nullptr;
     ShaderProgram* textureShader = nullptr;
     ShaderProgram* skyboxShader = nullptr;
+	ShaderProgram* multiLightShader = nullptr;
 };
 
 class ShaderFactory {

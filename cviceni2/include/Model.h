@@ -12,12 +12,15 @@ private:
     GLuint VAO;
     GLuint VBO;
     GLsizei vertexCount;
+    bool hasColor;
+    bool hasTexture;
 
 public:
     Model(const float* vertices, GLsizeiptr dataSize, GLsizei count, bool hasColor = false, bool hasTexture = false);
     ~Model();
 
     void draw() const;
+    GLuint createVertexArray() const;
     GLuint getVAO() const;
     GLsizei getVertexCount() const;
 };

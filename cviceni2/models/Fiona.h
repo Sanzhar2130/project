@@ -1,3 +1,8 @@
+/**
+ * @file Fiona.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the Fiona model.
+ */
 #pragma once
 
 const int FionaVertexCount = 29178;

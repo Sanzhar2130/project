@@ -1,3 +1,8 @@
+/**
+ * @file clock.frag
+ * @author Student (login: ZHA0067)
+ * @brief Maps clock part colors to their display colors.
+ */
 #version 330 core
 
 in vec3 fragColor;

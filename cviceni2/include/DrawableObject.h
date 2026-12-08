@@ -8,9 +8,15 @@
 #include <glad/gl.h>
 #include <glm/glm.hpp>
 #include <memory>
+#include <vector>
 #include "Model.h"
 #include "ShaderProgram.h"
 #include "Transformation.h"
+
+struct InstanceData {
+    glm::mat4 modelMatrix;
+    glm::vec3 color;
+};
 
 class DrawableObject {
 private:
@@ -20,7 +26,12 @@ private:
     glm::vec3 color;
     GLuint textureID;
     GLuint id;
-    bool selected;
+    bool isTree = false;
+    bool userAdded = false;
+    GLuint instanceVAO = 0;
+    GLuint instanceVBO = 0;
+    GLsizei instanceCount = 0;
+
 
 public:
     DrawableObject(Model* m, ShaderProgram* sp,
@@ -28,6 +39,11 @@ public:
         const glm::vec3& c = glm::vec3(1.0f),
         GLuint texID = 0, 
         GLuint objectID = 0);
+    DrawableObject(Model* m, ShaderProgram* sp, const std::vector<InstanceData>& instances);
+    ~DrawableObject();
+
+    DrawableObject(const DrawableObject&) = delete;
+    DrawableObject& operator=(const DrawableObject&) = delete;
 
     void draw() const;
 
@@ -40,6 +56,7 @@ public:
     void setID(GLuint newID) { id = newID; }
     GLuint getID() const { return id; }
 
-    void setSelected(bool isSelected) { selected = isSelected; }
-    bool isSelected() const { return selected; }
+    void setIsTree(bool val) { isTree = val; }
+    void setUserAdded() { userAdded = true; }
+    bool isUserAdded() const { return userAdded; }
 };

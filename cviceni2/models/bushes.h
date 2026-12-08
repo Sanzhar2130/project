@@ -1,15 +1,8 @@
 /**
  * @file bushes.h
- *
- * @brief Bushes model
- *
- * @details  Command for rendering
- *           glDrawArrays(GL_TRIANGLES, 0, 8730);
- *
  * @author Martin Nemec
- *
- * @year 2023
- **/
+ * @brief Bushes model
+ */
 
 
 const float bushes[] = {

@@ -1,21 +1,13 @@
-#pragma once
 /**
- * @file plain.h
- *
- * @brief Plain model 
- *
- * @details  Command for rendering
- *           glDrawArrays(GL_TRIANGLES, 0, 6);
- *
+ * @file plain2.h
  * @author Martin Nemec
- *
- * @year 2023
- **/
+ * @brief Vertex data for a textured plane.
+ */
+#pragma once
 
 
 
 const float plain[48] = {
-    //vrchol, normála, uv souřadnice
     1.0f, 0.0f, 1.0f,   0.0f, 1.0f, 0.0f,   0.0f, 0.0f,
     1.0f, 0.0f,-1.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,
    -1.0f, 0.0f,-1.0f,   0.0f, 1.0f, 0.0f,   1.0f, 1.0f,

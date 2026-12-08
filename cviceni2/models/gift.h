@@ -1,15 +1,8 @@
 /**
  * @file gift.h
- *
- * @brief Gift model
- *
- * @details  Command for rendering
- *           glDrawArrays(GL_TRIANGLES, 0, 66624);
- *
  * @author Martin Nemec
- *
- * @year 2023
- **/
+ * @brief Gift model
+ */
 
 
 const float gift[] = {

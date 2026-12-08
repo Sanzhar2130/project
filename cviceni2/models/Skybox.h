@@ -1,3 +1,8 @@
+/**
+ * @file Skybox.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the skybox cube.
+ */
 #pragma once
 
 const int CubeVertexCount = 36;

@@ -1,7 +1,11 @@
+/**
+ * @file table.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the classroom table.
+ */
 #ifndef SM_TABLE_H
 #define SM_TABLE_H
 
-// Vertices count: 759
 const int SM_Table_vertex_count = 759;
 
 const float SM_Table_vertices[] = {

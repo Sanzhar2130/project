@@ -145,9 +145,11 @@
   <ItemGroup>
     <ClInclude Include="include\AnimationController.h" />
     <ClInclude Include="include\Application.h" />
+    <ClInclude Include="include\BezierTranslation.h" />
     <ClInclude Include="include\Camera.h" />
     <ClInclude Include="include\CompositeTransformation.h" />
     <ClInclude Include="include\InputController.h" />
+    <ClInclude Include="include\Light.h" />
     <ClInclude Include="include\LightController.h" />
     <ClInclude Include="include\ModelFactory.h" />
     <ClInclude Include="include\MovingObjectController.h" />
@@ -195,8 +197,6 @@
     <None Include="shaders\abs_normals.frag" />
     <None Include="shaders\ambient.frag" />
     <None Include="shaders\ambient.vert" />
-    <None Include="shaders\basic.frag" />
-    <None Include="shaders\basic.vert" />
     <None Include="shaders\blinn.frag" />
     <None Include="shaders\blinn.vert" />
     <None Include="shaders\blinn_color.frag" />
@@ -206,16 +206,14 @@
     <None Include="shaders\color_uniform.frag" />
     <None Include="shaders\lambert.frag" />
     <None Include="shaders\lambert.vert" />
-    <None Include="shaders\night_forest.frag" />
-    <None Include="shaders\night_forest.vert" />
+    <None Include="shaders\multi_light.frag" />
+    <None Include="shaders\multi_light.vert" />
     <None Include="shaders\phong.frag" />
     <None Include="shaders\phong.vert" />
     <None Include="shaders\skybox.frag" />
     <None Include="shaders\skybox.vert" />
     <None Include="shaders\texture.frag" />
     <None Include="shaders\texture.vert" />
-    <None Include="shaders\tree.frag" />
-    <None Include="shaders\tree.vert" />
     <None Include="shaders\vertex_color.frag" />
     <None Include="shaders\vertex_color.vert" />
     <None Include="shaders\transform.vert" />
@@ -229,6 +227,7 @@
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\ZPG\cviceni2\cviceni2\cviceni2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\ZPG\cviceni2\cviceni2\cviceni2\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
+    <ClCompile Include="src\BezierTranslation.cpp" />
     <ClCompile Include="src\Camera.cpp" />
     <ClCompile Include="src\CompositeTransformation.cpp" />
     <ClCompile Include="src\DrawableObject.cpp" />
@@ -279,6 +278,7 @@
     <Image Include="textures\posx.jpg" />
     <Image Include="textures\posy.jpg" />
     <Image Include="textures\posz.jpg" />
+    <Image Include="textures\rocket.png" />
     <Image Include="textures\shrek.png" />
     <Image Include="textures\T_door_basecolor.png" />
     <Image Include="textures\T_OrangeChair_BaseColor.png" />

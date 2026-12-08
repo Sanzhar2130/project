@@ -17,25 +17,21 @@ Scene::~Scene() {
     selectedObject = nullptr;
 }
 
-void Scene::addObject(DrawableObject* object) {
-    if (object == nullptr) return;
-
-    if (object->getID() == 0) {
-        if (nextID <= 255) {
-            object->setID(nextID++);
-        }
-        else {
+bool Scene::addObject(DrawableObject* object) {
+    if (object == nullptr) return false;
+    const GLuint id = object->getID();
+    if (id == 0 || id > 255 || getObjectByID(id) != nullptr) {
+        while (nextID <= 255 && getObjectByID(nextID) != nullptr) ++nextID;
+        if (nextID > 255) {
             std::cerr << "Warning: Stencil buffer ID limit (255) reached in scene: " << name << std::endl;
-            object->setID(255);
+            delete object;
+            return false;
         }
-    }
-    else {
-        if (object->getID() >= nextID && object->getID() < 255) {
-            nextID = object->getID() + 1;
-        }
+        object->setID(nextID++);
     }
 
     objects.push_back(object);
+    return true;
 }
 
 bool Scene::removeObjectByID(GLuint id) {
@@ -49,6 +45,7 @@ bool Scene::removeObjectByID(GLuint id) {
             }
             delete obj;
             objects.erase(it);
+            nextID = std::min(nextID, id);
             return true;
         }
     }
@@ -64,30 +61,7 @@ void Scene::render() const {
 }
 
 void Scene::selectByID(GLuint id) {
-    if (selectedObject != nullptr) {
-        selectedObject->setSelected(false);
-        selectedObject = nullptr;
-    }
-
-    if (id == 0) return;
-
-    DrawableObject* found = getObjectByID(id);
-    if (found != nullptr) {
-        found->setSelected(true);
-        selectedObject = found;
-    }
-}
-
-void Scene::setSelect(int index) {
-    if (selectedObject != nullptr) {
-        selectedObject->setSelected(false);
-        selectedObject = nullptr;
-    }
-
-    if (index >= 0 && static_cast<size_t>(index) < objects.size()) {
-        objects[index]->setSelected(true);
-        selectedObject = objects[index];
-    }
+    selectedObject = getObjectByID(id);
 }
 
 DrawableObject* Scene::getObjectByID(GLuint id) const {

@@ -1,7 +1,11 @@
+/**
+ * @file door.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the classroom door.
+ */
 #ifndef SM_DOOR_H
 #define SM_DOOR_H
 
-// Vertices count: 1008
 const int SM_Door_vertex_count = 1008;
 
 const float SM_Door_vertices[] = {

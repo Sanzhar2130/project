@@ -23,12 +23,11 @@ public:
     Scene(const Scene&) = delete;
     Scene& operator=(const Scene&) = delete;
 
-    void addObject(DrawableObject* object);
+    bool addObject(DrawableObject* object);
     bool removeObjectByID(GLuint id);
     void render() const;
 
     void selectByID(GLuint id);
-    void setSelect(int index);
     DrawableObject* getObjectByID(GLuint id) const;
     DrawableObject* getSelectedObject() const;
     GLuint getSelectedID() const;

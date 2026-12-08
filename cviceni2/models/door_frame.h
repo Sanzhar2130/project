@@ -1,7 +1,11 @@
+/**
+ * @file door_frame.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the classroom door frame.
+ */
 #ifndef SM_DOORFRAME_H
 #define SM_DOORFRAME_H
 
-// Vertices count: 480
 const int SM_DoorFrame_vertex_count = 480;
 
 const float SM_DoorFrame_vertices[] = {

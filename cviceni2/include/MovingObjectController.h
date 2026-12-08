@@ -38,7 +38,7 @@ public:
     void clearPendingPointA() { hasFirstPoint = false; }
 
     void addMovingObject(const MovingObject& obj);
-    bool removeByObjectID(size_t sceneIndex, GLuint objectID);
+    void removeByObjectID(size_t sceneIndex, GLuint objectID);
     void clear();
 
     void update(size_t activeSceneIndex, float deltaTime);

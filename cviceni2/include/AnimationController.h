@@ -1,3 +1,8 @@
+/**
+ * @file AnimationController.h
+ * @author Student (login: ZHA0067)
+ * @brief Controller for time-based scene animations.
+ */
 #pragma once
 
 #include <memory>

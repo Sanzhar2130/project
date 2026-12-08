@@ -57,6 +57,9 @@
     <ClInclude Include="include\Application.h">
       <Filter>include</Filter>
     </ClInclude>
+    <ClInclude Include="include\BezierTranslation.h">
+      <Filter>include</Filter>
+    </ClInclude>
     <ClInclude Include="include\Model.h">
       <Filter>include</Filter>
     </ClInclude>
@@ -174,6 +177,9 @@
     <ClInclude Include="include\SkyboxRenderer.h">
       <Filter>include</Filter>
     </ClInclude>
+    <ClInclude Include="include\Light.h">
+      <Filter>include</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\vertex_color.vert">
@@ -197,10 +203,10 @@
     <None Include="shaders\clock.vert">
       <Filter>shaders</Filter>
     </None>
-    <None Include="shaders\tree.frag">
+    <None Include="shaders\ambient.frag">
       <Filter>shaders</Filter>
     </None>
-    <None Include="shaders\tree.vert">
+    <None Include="shaders\ambient.vert">
       <Filter>shaders</Filter>
     </None>
     <None Include="shaders\lambert.frag">
@@ -215,13 +221,7 @@
     <None Include="shaders\phong.vert">
       <Filter>shaders</Filter>
     </None>
-    <None Include="shaders\ambient.frag">
-      <Filter>shaders</Filter>
-    </None>
     <None Include="shaders\blinn.frag">
-      <Filter>shaders</Filter>
-    </None>
-    <None Include="shaders\ambient.vert">
       <Filter>shaders</Filter>
     </None>
     <None Include="shaders\blinn.vert">
@@ -233,19 +233,10 @@
     <None Include="shaders\blinn_color.vert">
       <Filter>shaders</Filter>
     </None>
-    <None Include="shaders\night_forest.frag">
-      <Filter>shaders</Filter>
-    </None>
-    <None Include="shaders\night_forest.vert">
-      <Filter>shaders</Filter>
-    </None>
-    <None Include="shaders\basic.frag">
-      <Filter>shaders</Filter>
-    </None>
-    <None Include="shaders\basic.vert">
-      <Filter>shaders</Filter>
-    </None>
     <None Include="shaders\texture.frag">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\rocket.frag">
       <Filter>shaders</Filter>
     </None>
     <None Include="shaders\texture.vert">
@@ -255,6 +246,12 @@
       <Filter>shaders</Filter>
     </None>
     <None Include="shaders\skybox.vert">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\multi_light.frag">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="shaders\multi_light.vert">
       <Filter>shaders</Filter>
     </None>
   </ItemGroup>
@@ -281,6 +278,9 @@
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\DrawableObject.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\BezierTranslation.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\Camera.cpp">
@@ -337,6 +337,9 @@
       <Filter>textures</Filter>
     </Image>
     <Image Include="textures\shrek.png">
+      <Filter>textures</Filter>
+    </Image>
+    <Image Include="textures\rocket.png">
       <Filter>textures</Filter>
     </Image>
     <Image Include="textures\negx.jpg">

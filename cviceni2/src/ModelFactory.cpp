@@ -33,40 +33,39 @@ static const float kTriangleVertices[] = {
 };
 
 std::vector<Model*> ModelFactory::createDefaultModels() {
-    std::vector<Model*> models;
-    models.reserve(22);
+    std::vector<Model*> models(Count);
 
-    models.push_back(new Model(kTriangleVertices, sizeof(kTriangleVertices), 3));
-    models.push_back(new Model(sphere, sizeof(sphere), 2880));
-    models.push_back(new Model(plain, sizeof(plain), 6, false, true));
-    models.push_back(new Model(tree, sizeof(tree), 92814));
-    models.push_back(new Model(bushes, sizeof(bushes), 8730));
-    models.push_back(new Model(gift, sizeof(gift), 66624));
-    models.push_back(new Model(zha0067, sizeof(zha0067), 1776));
+    models[Triangle] = new Model(kTriangleVertices, sizeof(kTriangleVertices), 3);
+    models[Sphere] = new Model(sphere, sizeof(sphere), 2880);
+    models[Plain] = new Model(plain, sizeof(plain), 6, false, true);
+    models[Tree] = new Model(tree, sizeof(tree), 92814);
+    models[Bush] = new Model(bushes, sizeof(bushes), 8730);
+    models[Gift] = new Model(gift, sizeof(gift), 66624);
+    models[Watermark] = new Model(zha0067, sizeof(zha0067), 1776);
 
-    models.push_back(new Model(sun, sizeof(sun), 11520, true));
-    models.push_back(new Model(earth, sizeof(earth), 11520, true));
-    models.push_back(new Model(moon, sizeof(moon), 11520, true));
+    models[Sun] = new Model(sun, sizeof(sun), 11520, true);
+    models[Earth] = new Model(earth, sizeof(earth), 11520, true);
+    models[Moon] = new Model(moon, sizeof(moon), 11520, true);
 
-    models.push_back(new Model(clockModel, sizeof(clockModel), static_cast<GLsizei>(vertexCount), true));
-    models.push_back(new Model(rocketModel, sizeof(rocketModel), static_cast<GLsizei>(vertexRocketCount), true));
+    models[Clock] = new Model(clockModel, sizeof(clockModel), static_cast<GLsizei>(vertexCount), true);
+    models[Rocket] = new Model(rocketModel, sizeof(rocketModel), static_cast<GLsizei>(vertexRocketCount), false, true);
 
-    models.push_back(new Model(plain, sizeof(plain), 6, false, true));
+    models[ShrekGround] = new Model(plain, sizeof(plain), 6, false, true);
 
     GLsizei shrekVerticesCount = static_cast<GLsizei>(sizeof(ShrekModel) / (8 * sizeof(float)));
-    models.push_back(new Model(ShrekModel, sizeof(ShrekModel), shrekVerticesCount, false, true));
+    models[Shrek] = new Model(ShrekModel, sizeof(ShrekModel), shrekVerticesCount, false, true);
 
     GLsizei fionaVerticesCount = static_cast<GLsizei>(sizeof(FionaModel) / (8 * sizeof(float)));
-    models.push_back(new Model(FionaModel, sizeof(FionaModel), fionaVerticesCount, false, true));
+    models[Fiona] = new Model(FionaModel, sizeof(FionaModel), fionaVerticesCount, false, true);
 
-    models.push_back(new Model(CubeModel, sizeof(CubeModel), CubeVertexCount, false, true));
+    models[Skybox] = new Model(CubeModel, sizeof(CubeModel), CubeVertexCount, false, true);
 
-    models.push_back(new Model(SM_EB408Model, sizeof(SM_EB408Model), SM_EB408VertexCount, false, true));
-    models.push_back(new Model(SM_DoorFrame_vertices, sizeof(SM_DoorFrame_vertices), SM_DoorFrame_vertex_count, false, true));
-    models.push_back(new Model(SM_Door_vertices, sizeof(SM_Door_vertices), SM_Door_vertex_count, false, true));
-    models.push_back(new Model(SM_Whiteboard_vertices, sizeof(SM_Whiteboard_vertices), SM_Whiteboard_vertex_count, false, true));
-    models.push_back(new Model(SM_Table_vertices, sizeof(SM_Table_vertices), SM_Table_vertex_count, false, true));
-    models.push_back(new Model(OrangeChair_vertices, sizeof(OrangeChair_vertices), OrangeChair_vertex_count, false, true));
+    models[Classroom] = new Model(SM_EB408Model, sizeof(SM_EB408Model), SM_EB408VertexCount, false, true);
+    models[DoorFrame] = new Model(SM_DoorFrame_vertices, sizeof(SM_DoorFrame_vertices), SM_DoorFrame_vertex_count, false, true);
+    models[Door] = new Model(SM_Door_vertices, sizeof(SM_Door_vertices), SM_Door_vertex_count, false, true);
+    models[Whiteboard] = new Model(SM_Whiteboard_vertices, sizeof(SM_Whiteboard_vertices), SM_Whiteboard_vertex_count, false, true);
+    models[Table] = new Model(SM_Table_vertices, sizeof(SM_Table_vertices), SM_Table_vertex_count, false, true);
+    models[OrangeChair] = new Model(OrangeChair_vertices, sizeof(OrangeChair_vertices), OrangeChair_vertex_count, false, true);
 
     return models;
 }

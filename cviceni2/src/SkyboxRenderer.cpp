@@ -1,7 +1,12 @@
+/**
+ * @file SkyboxRenderer.cpp
+ * @author Student (login: ZHA0067)
+ * @brief Draws the scene skybox using a cubemap.
+ */
 #include "SkyboxRenderer.h"
 
-void SkyboxRenderer::render(size_t sceneIndex, ShaderProgram* skyboxShader, GLuint skyboxTex, Model* skyboxModel) {
-    if ((sceneIndex != 7 && sceneIndex != 8) || !skyboxShader || !skyboxModel) return;
+void SkyboxRenderer::render(ShaderProgram* skyboxShader, GLuint skyboxTex, Model* skyboxModel) {
+    if (!skyboxShader || !skyboxModel || !skyboxTex) return;
 
     glDepthFunc(GL_LEQUAL);
     glStencilFunc(GL_ALWAYS, 0, 0xFF);

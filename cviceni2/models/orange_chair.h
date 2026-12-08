@@ -1,7 +1,11 @@
+/**
+ * @file orange_chair.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the orange chair.
+ */
 #ifndef ORANGECHAIR_H
 #define ORANGECHAIR_H
 
-// Vertices count: 2103
 const int OrangeChair_vertex_count = 2103;
 
 const float OrangeChair_vertices[] = {

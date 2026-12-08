@@ -37,26 +37,17 @@ private:
     int windowHeight = 768;
 
     std::vector<Scene*> scenes;
-    size_t activeSceneIndex = 0;
+    size_t activeSceneIndex = SceneFactory::Triangle;
 
     std::vector<Model*> models;
-    std::vector<ShaderProgram*> shaders;
-
-    ShaderProgram* clockShader;
-    ShaderProgram* treeShader;
-    ShaderProgram* phongShader;
-    ShaderProgram* blinnShader;
-    ShaderProgram* ambientShader;
-    ShaderProgram* blinnColorShader;
-    ShaderProgram* nightShader;
-    ShaderProgram* textureShader;
-    ShaderProgram* skyboxShader = nullptr;
+    ShaderBundle shaders;
 
     GLuint skyboxTex = 0;
     GLuint shrekTex = 0;
     GLuint tableTex = 0;
     GLuint ocTex = 0;
-    GLuint shrekebTex = 0;
+    GLuint nightSkyboxTex = 0;
+    GLuint rocketTex = 0;
 
     Camera* camera = nullptr;
     MovingObjectController movingController;
@@ -65,16 +56,19 @@ private:
     LightController lightController;
     SkyboxRenderer skyboxRenderer;
     SceneAnimRefs animRefs;
+    std::shared_ptr<BezierTranslation> bezierTranslation;
     InputController inputController;
 
     float deltaTime = 0.0f;
     float lastFrame = 0.0f;
 
+    BezierTranslation* getActiveBezierTranslation() const;
+
     static void error_callback(int error, const char* description);
     static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
     static void window_size_callback(GLFWwindow* window, int width, int height);
     static void cursor_pos_callback(GLFWwindow* window, double xpos, double ypos);
-    static void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
+    static void mouse_button_callback(GLFWwindow* window, int button, int action, int);
 
 public:
     Application() = default;

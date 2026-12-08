@@ -10,11 +10,6 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "Observer.h"
 
-enum class ProjectionType {
-    Perspective,
-    Orthogonal
-};
-
 class Camera {
 private:
     glm::vec3 eye;
@@ -28,8 +23,6 @@ private:
     float aspect;
     float zNear;
     float zFar;
-    float orthoHalfHeight;
-    ProjectionType projType;
 
     glm::mat4 viewMatrix;
     glm::mat4 projectionMatrix;
@@ -61,12 +54,12 @@ public:
     void moveRight(float delta);
 
     void setAspect(float newAspect);
-    void setProjectionType(ProjectionType type);
     void setPose(const glm::vec3& newEye, float newAlpha, float newFi);
 
     glm::mat4 getViewMatrix() const;
     glm::mat4 getProjectionMatrix() const;
     glm::vec3 getPosition() const;
+    glm::vec3 getDirection() const;
 
     void setPosition(const glm::vec3& newEye) {
         eye = newEye;

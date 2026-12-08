@@ -1,7 +1,7 @@
 /**
  * @file main.cpp
- * @brief Main entry point of the ZPG OpenGL application.
  * @author Student (login: ZHA0067)
+ * @brief Main entry point of the ZPG OpenGL application.
  */
 #include "Application.h"
 

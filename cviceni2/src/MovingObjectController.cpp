@@ -20,14 +20,10 @@ void MovingObjectController::addMovingObject(const MovingObject& obj) {
     objects.push_back(obj);
 }
 
-bool MovingObjectController::removeByObjectID(size_t sceneIndex, GLuint objectID) {
-    for (auto it = objects.begin(); it != objects.end(); ++it) {
-        if (it->sceneIndex == sceneIndex && it->objectID == objectID) {
-            objects.erase(it);
-            return true;
-        }
-    }
-    return false;
+void MovingObjectController::removeByObjectID(size_t sceneIndex, GLuint objectID) {
+    std::erase_if(objects, [sceneIndex, objectID](const MovingObject& object) {
+        return object.sceneIndex == sceneIndex && object.objectID == objectID;
+    });
 }
 
 void MovingObjectController::clear() {

@@ -1,3 +1,8 @@
+/**
+ * @file Shader.cpp
+ * @author Student (login: ZHA0067)
+ * @brief Loads shader source files and compiles OpenGL shaders.
+ */
 #include "Shader.h"
 #include <iostream>
 #include <fstream>

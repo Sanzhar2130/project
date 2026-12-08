@@ -1,29 +1,36 @@
+/**
+ * @file blinn.frag
+ * @author Student (login: ZHA0067)
+ * @brief Computes Blinn-Phong lighting.
+ */
 #version 330 core
 
 in vec3 worldPosition;
 in vec3 worldNormal;
 
-uniform mat4 viewMatrix;
+uniform vec3 lightPosition;
+uniform vec3 cameraPosition;
 
 out vec4 out_Color;
 
-void main(void) {
-    vec3 lightPosition = vec3(0.0, 0.0, 0.0);
-    vec3 lightVector = normalize(lightPosition - worldPosition);
+void main(void)
+{
+    const vec3 ambient = vec3(0.1);
+    const vec3 objectColor = vec3(0.385, 0.647, 0.812);
+    const float shininess = 32.0;
+
     vec3 normal = normalize(worldNormal);
+    vec3 lightDir = normalize(lightPosition - worldPosition);
+    float diffuseFactor = max(dot(normal, lightDir), 0.0);
+    vec3 diffuse = diffuseFactor * objectColor;
 
-    vec3 cameraPosition = inverse(viewMatrix)[3].xyz;
-    vec3 viewDir = normalize(cameraPosition - worldPosition);
+    vec3 specular = vec3(0.0);
+    if (diffuseFactor > 0.0) {
+        vec3 viewDir = normalize(cameraPosition - worldPosition);
+        vec3 halfwayDir = normalize(lightDir + viewDir);
+        float specularFactor = pow(max(dot(normal, halfwayDir), 0.0), shininess);
+        specular = vec3(specularFactor);
+    }
 
-    vec3 halfVector = normalize(lightVector + viewDir);
-
-    vec4 ambient = vec4(0.1, 0.1, 0.1, 1.0);
-
-    float dotProduct = max(dot(lightVector, normal), 0.0);
-    vec4 diffuse = dotProduct * vec4(0.385, 0.647, 0.812, 1.0);
-
-    float spec = pow(max(dot(normal, halfVector), 0.0), 32.0);
-    vec4 specular = spec * vec4(1.0, 1.0, 1.0, 1.0);
-
-    out_Color = ambient + diffuse + specular;
+    out_Color = vec4(ambient + diffuse + specular, 1.0);
 }

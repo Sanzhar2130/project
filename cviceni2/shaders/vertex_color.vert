@@ -1,3 +1,8 @@
+/**
+ * @file vertex_color.vert
+ * @author Student (login: ZHA0067)
+ * @brief Transforms vertices and passes their colors to the fragment shader.
+ */
 #version 330 core
 
 layout (location = 0) in vec3 inPosition;

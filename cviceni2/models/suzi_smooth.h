@@ -1,15 +1,8 @@
 /**
  * @file suzi_smooth.h
- *
- * @brief Suzi model (Smooth)
- *
- * @details  Command for rendering
- *           glDrawArrays(GL_TRIANGLES, 0, 2904);
- *
  * @author Martin Nemec
- *
- * @year 2023
- **/
+ * @brief Suzi model (Smooth)
+ */
 
 
 const float suziSmooth[17424] = {

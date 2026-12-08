@@ -1,3 +1,8 @@
+/**
+ * @file Shrek.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the Shrek model.
+ */
 #pragma once
 
 const int ShrekVertexCount = 12468;

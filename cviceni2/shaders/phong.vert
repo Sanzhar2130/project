@@ -1,7 +1,12 @@
+/**
+ * @file phong.vert
+ * @author Student (login: ZHA0067)
+ * @brief Transforms vertices and normals for Phong lighting.
+ */
 #version 330 core
 
-layout (location = 0) in vec3 vp;
-layout (location = 1) in vec3 vn;
+layout (location = 0) in vec3 localPos;
+layout (location = 1) in vec3 localNormal;
 
 uniform mat4 modelMatrix;
 uniform mat4 viewMatrix;
@@ -12,11 +17,11 @@ out vec3 worldNormal;
 
 void main(void)
 {
-    vec4 wp = modelMatrix * vec4(vp, 1.0);
-    worldPosition = wp.xyz / wp.w;
+    vec4 worldPos4 = modelMatrix * vec4(localPos, 1.0);
+    worldPosition = worldPos4.xyz / worldPos4.w;
 
     mat3 normalMatrix = transpose(inverse(mat3(modelMatrix)));
-    worldNormal = normalMatrix * vn;
+    worldNormal = normalMatrix * localNormal;
 
-    gl_Position = projectionMatrix * viewMatrix * wp;
+    gl_Position = projectionMatrix * viewMatrix * worldPos4;
 }

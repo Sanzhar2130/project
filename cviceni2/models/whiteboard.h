@@ -1,7 +1,11 @@
+/**
+ * @file whiteboard.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the classroom whiteboard.
+ */
 #ifndef SM_WHITEBOARD_H
 #define SM_WHITEBOARD_H
 
-// Vertices count: 702
 const int SM_Whiteboard_vertex_count = 702;
 
 const float SM_Whiteboard_vertices[] = {

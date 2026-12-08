@@ -1,3 +1,8 @@
+/**
+ * @file skybox.frag
+ * @author Student (login: ZHA0067)
+ * @brief Samples the skybox cubemap.
+ */
 #version 330 core
 out vec4 FragColor;
 

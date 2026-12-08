@@ -1,3 +1,8 @@
+/**
+ * @file AnimationController.cpp
+ * @author Student (login: ZHA0067)
+ * @brief Updates scene animations and clock uniforms.
+ */
 #include "AnimationController.h"
 #include <ctime>
 #include <glm/gtc/constants.hpp>

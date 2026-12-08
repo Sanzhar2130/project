@@ -1,6 +1,10 @@
+/**
+ * @file blinn_color.vert
+ * @author Student (login: ZHA0067)
+ * @brief Transforms vertices, normals, and colors for Blinn-Phong shading.
+ */
 #version 330 core
 
-// Атрибуты планет и ракеты при hasColor == true
 layout (location = 0) in vec3 inPosition;
 layout (location = 1) in vec3 inColor;
 layout (location = 2) in vec3 inNormal;
@@ -11,17 +15,17 @@ uniform mat4 projectionMatrix;
 
 out vec3 worldPosition;
 out vec3 worldNormal;
-out vec3 fragColor;
+out vec3 vertexColor;
 
 void main(void)
 {
-    vec4 wp = modelMatrix * vec4(inPosition, 1.0);
-    worldPosition = wp.xyz / wp.w;
+    vec4 worldPos4 = modelMatrix * vec4(inPosition, 1.0);
+    worldPosition = worldPos4.xyz / worldPos4.w;
 
-    mat3 normalMatrix = mat3(transpose(inverse(modelMatrix)));
-    worldNormal = normalMatrix * inNormal;
+    mat3 normalMatrix = transpose(inverse(mat3(modelMatrix)));
+    worldNormal = normalize(normalMatrix * inNormal);
 
-    fragColor = inColor;
+    vertexColor = inColor;
 
-    gl_Position = projectionMatrix * viewMatrix * wp;
+    gl_Position = projectionMatrix * viewMatrix * worldPos4;
 }

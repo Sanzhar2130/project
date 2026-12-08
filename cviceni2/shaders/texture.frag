@@ -1,3 +1,8 @@
+/**
+ * @file texture.frag
+ * @author Student (login: ZHA0067)
+ * @brief Outputs the texture color at the interpolated UV coordinates.
+ */
 #version 330 core
 
 in vec3 worldPosition;
@@ -10,7 +15,5 @@ out vec4 fragColor;
 
 void main(void)
 {
-    // fragColor = vec4(uv, 1.0, 1.0);
-
     fragColor = texture(textureUnitID, uv);
 }

@@ -1,3 +1,8 @@
+/**
+ * @file EB408.h
+ * @author Student (login: ZHA0067)
+ * @brief Vertex data for the EB408 classroom.
+ */
 #pragma once
 
 const int SM_EB408VertexCount = 4473;
